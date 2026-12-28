@@ -1289,6 +1289,15 @@ function start(d){
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claude.ai')&&!location.hostname.endsWith('claudeusercontent.com')){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 window.claude?.hot?.snapshot?.(()=>({cur,programs,fns2:fns,a:cam.a}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+/* level menu: keep scrolling inside the list, never the page underneath */
+{const lm=$('lmodal'),box=$('lbox');
+ const fit=()=>{const h=(window.visualViewport&&visualViewport.height)||innerHeight;if(h>0)box.style.maxHeight=Math.round(h*.88)+'px'};
+ const lock=()=>{const on=lm.classList.contains('on');document.documentElement.style.overflow=on?'hidden':'';document.body.style.overflow=on?'hidden':'';if(on)fit()};
+ new MutationObserver(lock).observe(lm,{attributes:true,attributeFilter:['class']});lock();
+ addEventListener('resize',fit);if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+ addEventListener('load',fit);[100,400,1000,2500].forEach(t=>setTimeout(fit,t));
+ lm.addEventListener('touchmove',e=>{if(!e.target.closest('#lgrids'))e.preventDefault()},{passive:false});
+ $('lgrids').style.overscrollBehavior='contain'}
 
 }
 </script>
